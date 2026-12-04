@@ -13,9 +13,9 @@ yarn-error.log*
 pnpm-debug.log*
 
 # Variables de entorno
-.env
-**/.env
-**/.env.*
+#.env
+#**/.env
+#**/.env.*
 
 # Archivos del sistema / IDE
 .DS_Store
