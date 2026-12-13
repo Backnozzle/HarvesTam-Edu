@@ -28,7 +28,7 @@ El dataset depurado, el notebook de entrenamiento (`harvestam-edu.py`) y el mode
 
 ```bash
 git clone https://github.com/Backnozzle/HarvesTam-Edu.git
-cd HarvesTam-Edu
+cd "HarvesTam-Edu/Fase 2/Evidencias proyecto/Evidencias sistema"
 ```
 
 2. **Crear la carpeta de destino e incorporar el modelo entrenado:**
