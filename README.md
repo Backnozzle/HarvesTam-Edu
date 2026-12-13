@@ -14,7 +14,7 @@ Por acuerdos de confidencialidad de uso con el propietario de los datos científ
 
 El dataset depurado, el notebook de entrenamiento (`harvestam-edu.py`) y el modelo serializado (`modelo_cuantiles.joblib`) se encuentran resguardados en un repositorio aparte en **Codeberg**:
 
-- **Repositorio de Ciencia de Datos (Acceso restringido):** https://codeberg.org/Marcelo_Valladares/HarvestTam-Edu
+- **Repositorio de Ciencia de Datos (Acceso restringido):** https://codeberg.org/Marcelo_Valladares/HarvesTam-Edu
 
 ### Requisitos previos
 
