@@ -2,19 +2,29 @@
 import Layout from "../layouts/Layout.astro";
 
 const inputClase =
-  "w-full px-3.5 py-2.5 bg-neutral-50/50 border border-arbol/20 rounded-sm text-arbol text-sm font-serif focus:outline-none focus:border-arbol focus:bg-white focus:ring-1 focus:ring-arbol/30 transition-all placeholder:text-arbol/30";
+  "w-full px-3.5 py-2.5 bg-neutral-50/50 border border-arbol/20 rounded-sm text-arbol text-sm font-serif focus:outline-none focus:border-arbol focus:bg-white focus:ring-1 focus:ring-arbol/30 transition-all duration-200 placeholder:text-arbol/30";
 const etiquetaClase = "block text-xs uppercase tracking-wider font-mono text-arbol/80 mb-1.5";
 ---
 
 <Layout title="Estimar Carga Frutal · HarvesTam">
-  <div id="contenido" class="hidden min-h-[75vh] flex items-center justify-center px-4 sm:px-6 py-12">
-    <div class="w-full max-w-2xl bg-white rounded-lg p-8 sm:p-10 shadow-xl space-y-6 border border-neutral-100">
+  <div
+    id="contenido"
+    class="hidden min-h-[calc(100vh-5rem)] flex items-center justify-center px-4 sm:px-6 pt-10 pb-20 sm:py-14"
+  >
+    <div
+      id="tarjeta-estimacion"
+      class="w-full max-w-2xl bg-white rounded-lg p-8 sm:p-10 shadow-xl space-y-6 border border-neutral-100 transition-all duration-500 ease-out opacity-0 translate-y-3"
+    >
       <div class="text-center space-y-2">
         <h1 class="font-serif text-3xl font-medium text-arbol tracking-tight">Estimación de Carga Frutal</h1>
         <p class="text-xs font-mono text-arbol/60 uppercase tracking-widest">Rangos de referencia · Prosopis tamarugo</p>
       </div>
 
-      <div id="alerta" role="alert" class="hidden p-4 text-xs sm:text-sm rounded border leading-relaxed font-serif transition-all duration-300 shadow-sm bg-red-50 text-red-800 border-red-200"></div>
+      <div
+        id="alerta"
+        role="alert"
+        class="hidden p-4 text-xs sm:text-sm rounded border leading-relaxed font-serif transition-all duration-300 ease-out shadow-sm bg-red-50 text-red-800 border-red-200 opacity-0 -translate-y-1"
+      ></div>
 
       <form id="prediction-form" class="space-y-5">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -28,20 +38,37 @@ const etiquetaClase = "block text-xs uppercase tracking-wider font-mono text-arb
           </div>
           <div>
             <label for="diametro" class={etiquetaClase}>Diámetro de copa (m)</label>
-            <input type="number" step="0.01" min="0" inputmode="decimal" id="diametro" name="diametro" required placeholder="Ej. 1.10" class={inputClase} />
+            <input
+              type="number"
+              step="0.01"
+              min="0"
+              inputmode="decimal"
+              id="diametro"
+              name="diametro"
+              required
+              placeholder="Ej. 1.10"
+              class={inputClase}
+            />
           </div>
         </div>
         <p class="text-xs font-sans text-arbol/60">
           El diámetro se mide en metros, a 1,20 m de altura. El modelo solo tiene datos de febrero y diciembre.
         </p>
 
-        <button type="submit" id="btn-submit" class="w-full mt-2 py-3.5 px-4 bg-arbol text-white font-serif tracking-wide text-sm rounded-sm hover:bg-neutral-800 active:scale-[0.99] transition-all flex items-center justify-center gap-2 cursor-pointer shadow-sm disabled:opacity-60 disabled:cursor-not-allowed">
-          <span id="btn-texto">Estimar</span>
+        <button
+          type="submit"
+          id="btn-submit"
+          class="w-full mt-2 py-3.5 px-4 bg-arbol text-white font-serif tracking-wide text-sm rounded-sm hover:bg-neutral-800 active:scale-[0.99] transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer shadow-sm disabled:opacity-60 disabled:cursor-not-allowed"
+        >
+          <span id="btn-texto" class="transition-opacity duration-150">Estimar</span>
           <span id="btn-spinner" class="hidden h-4 w-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
         </button>
       </form>
 
-      <div id="result-container" class="hidden p-5 bg-neutral-50 border border-arbol/20 rounded-sm space-y-4">
+      <div
+        id="result-container"
+        class="hidden p-5 bg-neutral-50 border border-arbol/20 rounded-sm space-y-4 transition-all duration-500 ease-out opacity-0 translate-y-3"
+      >
         <div class="flex items-center justify-between border-b border-arbol/10 pb-2">
           <h2 class="text-xs uppercase tracking-wider font-mono text-arbol/80 font-semibold">Resultado de la Estimación</h2>
           <span class="text-[10px] font-mono bg-neutral-200 text-arbol px-2 py-0.5 rounded">Referencia estadística</span>
@@ -57,13 +84,27 @@ const etiquetaClase = "block text-xs uppercase tracking-wider font-mono text-arb
             <p>Máximo esperable (percentil 90): <span data-campo="q90"></span> g/m²</p>
           </div>
 
-          <div id="bloque-utilidad" class="hidden pt-2 border-t border-arbol/10 flex flex-wrap items-center justify-between gap-2 font-sans">
+          <div id="bloque-utilidad" class="hidden pt-2 border-t border-arbol/10 flex flex-wrap items-center justify-between gap-2 font-sans transition-opacity duration-300">
             <span class="text-xs text-arbol/80">¿Te resultó útil esta referencia?</span>
             <div id="botones-utilidad" class="inline-flex items-center gap-2">
-              <button type="button" id="btn-util-si" class="px-3 py-1 text-xs font-mono border border-arbol/25 rounded hover:bg-arbol hover:text-white transition-colors cursor-pointer">Sí</button>
-              <button type="button" id="btn-util-no" class="px-3 py-1 text-xs font-mono border border-arbol/25 rounded hover:bg-neutral-200 transition-colors cursor-pointer">No</button>
+              <button
+                type="button"
+                id="btn-util-si"
+                class="px-3 py-1 text-xs font-mono border border-arbol/25 rounded hover:bg-arbol hover:text-white active:scale-95 transition-all duration-150 cursor-pointer"
+              >
+                Sí
+              </button>
+              <button
+                type="button"
+                id="btn-util-no"
+                class="px-3 py-1 text-xs font-mono border border-arbol/25 rounded hover:bg-neutral-200 active:scale-95 transition-all duration-150 cursor-pointer"
+              >
+                No
+              </button>
             </div>
-            <span id="msg-utilidad" class="hidden text-xs font-mono text-emerald-800">Gracias por tu valoración</span>
+            <span id="msg-utilidad" class="hidden text-xs font-mono text-emerald-800 transition-opacity duration-300">
+              Gracias por tu valoración
+            </span>
           </div>
 
           <p class="text-xs font-sans text-arbol/60 border-t border-arbol/10 pt-2">
@@ -77,13 +118,22 @@ const etiquetaClase = "block text-xs uppercase tracking-wider font-mono text-arb
 </Layout>
 
 <script>
-import { registrarEstimacion, valorarEstimacion } from "../lib/estimaciones";
-import { protegerRuta } from "../lib/guard";
-import { supabase } from "../lib/supabase";
+  import { registrarEstimacion, valorarEstimacion } from "../lib/estimaciones";
+  import { protegerRuta } from "../lib/guard";
+  import { supabase } from "../lib/supabase";
+
+  const contenido = document.getElementById("contenido");
+  const tarjeta = document.getElementById("tarjeta-estimacion");
 
   protegerRuta().then((estado) => {
-    if (estado.permitido) {
-      document.getElementById("contenido")?.classList.remove("hidden");
+    if (estado.permitido && contenido && tarjeta) {
+      contenido.classList.remove("hidden");
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          tarjeta.classList.remove("opacity-0", "translate-y-3");
+          tarjeta.classList.add("opacity-100", "translate-y-0");
+        });
+      });
     }
   });
 
@@ -102,9 +152,26 @@ import { supabase } from "../lib/supabase";
 
   let ultimaEstimacionId: string | null = null;
 
+  function revelarElemento(el: HTMLElement, ocultarClases: string[], mostrarClases: string[]) {
+    el.classList.remove("hidden");
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        el.classList.remove(...ocultarClases);
+        el.classList.add(...mostrarClases);
+      });
+    });
+  }
+
+  function ocultarElemento(el: HTMLElement, ocultarClases: string[], mostrarClases: string[]) {
+    el.classList.add("hidden");
+    el.classList.remove(...mostrarClases);
+    el.classList.add(...ocultarClases);
+  }
+
   function mostrarAlerta(mensaje: string) {
     alerta.textContent = mensaje;
-    alerta.classList.remove("hidden");
+    revelarElemento(alerta, ["opacity-0", "-translate-y-1"], ["opacity-100", "translate-y-0"]);
+    alerta.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
 
   function rellenar(campo: string, valor: string) {
@@ -140,8 +207,8 @@ import { supabase } from "../lib/supabase";
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
-    alerta.classList.add("hidden");
-    resultContainer.classList.add("hidden");
+    ocultarElemento(alerta, ["opacity-0", "-translate-y-1"], ["opacity-100", "translate-y-0"]);
+    ocultarElemento(resultContainer, ["opacity-0", "translate-y-3"], ["opacity-100", "translate-y-0"]);
     bloqueUtilidad.classList.add("hidden");
     botonesUtilidad.classList.remove("hidden");
     msgUtilidad.classList.add("hidden");
@@ -230,7 +297,8 @@ import { supabase } from "../lib/supabase";
       if (ultimaEstimacionId) {
         bloqueUtilidad.classList.remove("hidden");
       }
-      resultContainer.classList.remove("hidden");
+      revelarElemento(resultContainer, ["opacity-0", "translate-y-3"], ["opacity-100", "translate-y-0"]);
+      resultContainer.scrollIntoView({ behavior: "smooth", block: "nearest" });
     } catch {
       mostrarAlerta("El servicio de estimación no está disponible en este momento. Intente nuevamente más tarde.");
     } finally {
