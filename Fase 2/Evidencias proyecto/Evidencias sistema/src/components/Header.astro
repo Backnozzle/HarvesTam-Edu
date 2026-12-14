@@ -1,32 +1,57 @@
 ---
-const claseEnlace =
-  "relative py-1 transition-colors hover:text-arbol/80 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-arbol hover:after:w-full after:transition-all after:duration-300";
+const rutaActual = Astro.url.pathname;
+
+const esActiva = (ruta: string) =>
+  ruta === "/" ? rutaActual === "/" : rutaActual.startsWith(ruta);
+
+const claseEnlace = (ruta: string) =>
+  `relative py-1 font-sans transition-colors hover:text-arbol after:content-[''] after:absolute after:bottom-0 after:left-0 after:h-[1px] after:bg-arbol after:transition-all after:duration-300 ${
+    esActiva(ruta)
+      ? "text-arbol font-semibold after:w-full"
+      : "text-arbol/80 after:w-0 hover:after:w-full"
+  }`;
 ---
 
-<header class="w-full bg-desierto text-arbol px-6 sm:px-12 md:px-16 py-5 border-b border-arbol/10 transition-colors">
+<header
+  id="cabecera-principal"
+  class="sticky top-0 z-40 w-full bg-desierto/90 backdrop-blur-md text-arbol px-6 sm:px-12 md:px-16 py-4 sm:py-5 border-b border-arbol/10 transition-all duration-300"
+>
   <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-y-3 gap-x-8">
-    <a href="/" class="font-serif italic text-xl sm:text-2xl font-semibold tracking-tight hover:opacity-85 transition-opacity">
-      HarvesTam · Edu
+    <a
+      href="/"
+      class="group inline-flex items-center gap-2 font-serif italic text-xl sm:text-2xl font-semibold tracking-tight text-arbol hover:opacity-85 transition-opacity"
+    >
+      <span>HarvesTam · Edu</span>
     </a>
 
-    <nav class="flex items-center gap-6 sm:gap-8 text-sm sm:text-base font-medium">
-      <a href="/proyecto" class={claseEnlace}>Sobre el proyecto</a>
+    <nav class="flex items-center gap-6 sm:gap-8 text-sm font-sans font-medium">
+      <a href="/proyecto" class={claseEnlace("/proyecto")}>
+        Sobre el proyecto
+      </a>
 
-      <a href="/estimar" data-auth="sesion-link" class={`hidden ${claseEnlace}`}>
+      <a
+        href="/estimar"
+        data-auth="sesion-link"
+        class={`hidden ${claseEnlace("/estimar")}`}
+      >
         Estimar
       </a>
 
-      <a href="/login" data-auth="invitado" class={claseEnlace}>
+      <a
+        href="/login"
+        data-auth="invitado"
+        class="px-4 py-1.5 border border-arbol/30 text-arbol rounded-sm hover:bg-arbol hover:text-desierto hover:border-arbol transition-all duration-200"
+      >
         Ingresar
       </a>
 
-      <div data-auth="sesion" style="display:none;" class="items-center gap-3">
+      <div data-auth="sesion" style="display:none;" class="items-center gap-3.5 pl-1 border-l border-arbol/15">
         <a
           id="enlace-perfil"
           href="/panel"
           title="Mi panel"
           aria-label="Ir al panel"
-          class="flex items-center justify-center w-9 h-9 rounded-full bg-arbol hover:bg-arbolHover text-white shadow-sm transition-all duration-200 active:scale-95 border border-arbol/20"
+          class="flex items-center justify-center w-9 h-9 rounded-full bg-arbol hover:bg-arbolHover text-desierto shadow-sm transition-all duration-200 hover:-translate-y-0.5 active:scale-95 ring-2 ring-transparent hover:ring-arbol/25"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -36,7 +61,7 @@ const claseEnlace =
             stroke-width="1.8"
             stroke-linecap="round"
             stroke-linejoin="round"
-            class="w-5 h-5 text-white"
+            class="w-4 h-4"
           >
             <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
             <circle cx="12" cy="7" r="4" />
@@ -46,7 +71,7 @@ const claseEnlace =
         <button
           id="cerrar-sesion"
           type="button"
-          class="text-s opacity-60 hover:opacity-100 transition-opacity underline underline-offset-4 cursor-pointer"
+          class="text-xs font-sans font-medium text-arbol/65 hover:text-arbol transition-colors underline underline-offset-4 cursor-pointer"
         >
           Salir
         </button>
@@ -58,10 +83,24 @@ const claseEnlace =
 <script>
   import { supabase } from "../lib/supabase";
 
+  const cabecera = document.querySelector<HTMLElement>("#cabecera-principal");
   const elementosInvitado = document.querySelectorAll<HTMLElement>('[data-auth="invitado"]');
   const elementosConSesion = document.querySelectorAll<HTMLElement>('[data-auth="sesion"]');
   const enlacesConSesion = document.querySelectorAll<HTMLElement>('[data-auth="sesion-link"]');
   const enlacePerfil = document.querySelector<HTMLAnchorElement>("#enlace-perfil");
+
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!cabecera) return;
+      if (window.scrollY > 12) {
+        cabecera.classList.add("shadow-xs", "border-arbol/15");
+      } else {
+        cabecera.classList.remove("shadow-xs", "border-arbol/15");
+      }
+    },
+    { passive: true }
+  );
 
   async function actualizarHeader() {
     if (window.location.pathname.startsWith("/restablecer-clave")) {
@@ -95,6 +134,13 @@ const claseEnlace =
       } else {
         enlacePerfil.href = "/panel";
         enlacePerfil.title = "Panel de Monitoreo";
+      }
+
+      if (
+        window.location.pathname.startsWith("/panel") ||
+        window.location.pathname.startsWith("/dashboard")
+      ) {
+        enlacePerfil.classList.add("ring-2", "ring-arbol/35");
       }
     }
   }

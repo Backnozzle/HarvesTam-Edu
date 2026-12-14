@@ -8,81 +8,207 @@ import Layout from "../layouts/Layout.astro";
     <SkeletonPanel />
   </div>
 
-  <main id="contenido-panel" class="hidden w-full min-h-[80vh] py-8 px-4 sm:px-6 max-w-6xl mx-auto space-y-8 animate-in">
-    <header class="border-b border-arbol/15 pb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+  <main id="contenido-panel" class="hidden w-full min-h-[80vh] py-8 px-4 sm:px-6 max-w-6xl mx-auto space-y-14 animate-in pb-16">
+    <header class="border-b border-arbol/15 pb-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
       <div class="min-w-0">
         <h1 class="font-serif italic text-3xl font-medium text-arbol tracking-tight">
           Mi Bitácora de Estimaciones
         </h1>
-        <p class="text-xs font-mono uppercase tracking-wider text-arbol/70 mt-1 break-all">
-          SESIÓN ACTIVA · <span id="correo-usuario" class="font-semibold text-arbol">...</span>
+        <p class="text-x font-sans text-arbol/70 mt-1 break-all">
+          Sesión activa · <span id="correo-usuario" class="font-medium text-arbol">...</span>
         </p>
       </div>
-      <a
-        href="/estimar"
-        class="w-full sm:w-auto inline-flex items-center justify-center px-5 py-2.5 bg-arbol text-white font-serif text-sm rounded-sm hover:bg-neutral-800 transition-colors shadow-sm shrink-0"
-      >
-        Nueva Estimación
-      </a>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <div class="flex items-center gap-2">
+          <label for="filtro-principal" class="text-xs font-sans font-medium text-arbol/75">
+            Período:
+          </label>
+          <select
+            id="filtro-principal"
+            class="px-3 py-2 bg-white border border-arbol/25 rounded-sm text-arbol text-xs font-sans focus:outline-none focus:border-arbol cursor-pointer"
+          >
+            <option value="todo">Todo el historial</option>
+            <option value="30d">Últimos 30 días</option>
+            <option value="7d">Últimos 7 días</option>
+          </select>
+        </div>
+
+        <div id="contenedor-filtro-mes" class="hidden flex items-center gap-2">
+          <label for="filtro-mes" class="text-xs font-sans font-medium text-arbol/75">
+            Mes:
+          </label>
+          <select
+            id="filtro-mes"
+            class="px-3 py-2 bg-white border border-arbol/25 rounded-sm text-arbol text-xs font-sans focus:outline-none focus:border-arbol cursor-pointer"
+          >
+            <option value="todos">Todo el año</option>
+          </select>
+        </div>
+
+        <a
+          href="/estimar"
+          class="inline-flex items-center justify-center px-5 py-2 bg-arbol text-white font-serif text-sm rounded-sm hover:bg-neutral-800 transition-colors shadow-sm shrink-0"
+        >
+          Nueva Estimación
+        </a>
+      </div>
     </header>
 
-    <section class="w-full bg-white border border-arbol/15 rounded-sm shadow-sm overflow-hidden">
-      <div class="px-4 sm:px-6 py-4 border-b border-arbol/10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 bg-neutral-50/60">
-        <h2 class="font-serif text-lg font-medium text-arbol">
-          Historial de consultas realizadas
-        </h2>
-        <span id="contador-consultas" class="text-xs font-mono text-arbol/70">
-          0 registros
-        </span>
-      </div>
-
-      <div id="estado-vacio" class="hidden p-8 sm:p-10 text-center space-y-3">
-        <p class="font-serif text-base text-arbol/80">
-          Aún no has realizado estimaciones de carga frutal.
-        </p>
-        <p class="text-xs font-sans text-arbol/60">
-          Las consultas válidas que realices aparecerán registradas aquí para tu seguimiento.
-        </p>
-      </div>
-
-      <div id="contenedor-tabla" class="hidden w-full overflow-x-auto">
-        <table class="w-full min-w-[640px] text-left border-collapse">
-          <thead>
-            <tr class="border-b border-arbol/10 text-[11px] font-mono uppercase tracking-wider text-arbol/60 bg-neutral-50/40 whitespace-nowrap">
-              <th class="py-3 px-4 sm:px-6">Fecha</th>
-              <th class="py-3 px-4">Mes</th>
-              <th class="py-3 px-4">Diámetro</th>
-              <th class="py-3 px-4">Mediana (Ref.)</th>
-              <th class="py-3 px-4">Rango (Q10 – Q90)</th>
-              <th class="py-3 px-4 sm:px-6 text-right">¿Fue útil?</th>
-            </tr>
-          </thead>
-          <tbody id="cuerpo-historial" class="divide-y divide-arbol/10 text-sm font-sans text-arbol/90"></tbody>
-        </table>
-      </div>
-
-      <div id="barra-paginacion" class="hidden px-4 sm:px-6 py-3.5 border-t border-arbol/10 bg-neutral-50/40 flex flex-col sm:flex-row items-center justify-between gap-3">
-        <span id="info-pagina" class="text-xs font-sans text-arbol/70">
-          Mostrando 1–12 de 0
-        </span>
-        <div class="inline-flex items-center gap-2">
-          <button
-            type="button"
-            id="btn-pagina-anterior"
-            class="px-3 py-1.5 text-xs font-sans border border-arbol/20 rounded-sm text-arbol hover:bg-neutral-100 transition-colors disabled:opacity-40 disabled:pointer-events-none cursor-pointer"
-          >
-            Anterior
-          </button>
-          <span id="indicador-pagina" class="text-xs font-mono text-arbol/80 px-2">
-            1 / 1
+    <section id="seccion-estadisticas" class="space-y-6 scroll-mt-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-arbol/15 pb-3">
+        <div>
+          <span class="block text-l font-sans font-medium text-arbol/60">
+            Sección 01
           </span>
-          <button
-            type="button"
-            id="btn-pagina-siguiente"
-            class="px-3 py-1.5 text-xs font-sans border border-arbol/20 rounded-sm text-arbol hover:bg-neutral-100 transition-colors disabled:opacity-40 disabled:pointer-events-none cursor-pointer"
+          <h2 class="font-serif text-xl font-medium text-arbol">
+            Resumen Analítico de Uso
+          </h2>
+        </div>
+        <button
+          type="button"
+          id="btn-ir-historial"
+          class="self-start sm:self-auto inline-flex items-center gap-1.5 text-xs font-sans font-medium text-arbol border border-arbol/20 bg-white px-3 py-1.5 rounded-sm hover:bg-arbol hover:text-white hover:border-arbol transition-colors cursor-pointer"        
           >
-            Siguiente
-          </button>
+
+          <span>Ver registro detallado</span>
+          <span aria-hidden="true">↓</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <article class="bg-white border border-arbol/15 rounded-sm p-4 sm:p-5 shadow-sm transition-all duration-200 hover:border-arbol/40">
+          <p class="text-xs font-sans font-semibold text-arbol">Consultas Registradas</p>
+          <p id="kpi-total" class="text-3xl font-serif font-semibold text-arbol my-1.5">0</p>
+          <p id="kpi-ultima-fecha" class="text-xs font-sans text-arbol/65">Última actividad: —</p>
+        </article>
+
+        <article class="bg-white border border-arbol/15 rounded-sm p-4 sm:p-5 shadow-sm transition-all duration-200 hover:border-arbol/40">
+          <p class="text-xs font-sans font-semibold text-arbol">Ventana Fenológica</p>
+          <p id="kpi-campanas" class="text-3xl font-serif font-semibold text-arbol my-1.5">0 / 0</p>
+          <p class="text-xs font-sans text-arbol/65">Consultas en Febrero vs. Diciembre</p>
+        </article>
+
+        <article class="bg-white border border-arbol/15 rounded-sm p-4 sm:p-5 shadow-sm transition-all duration-200 hover:border-arbol/40">
+          <p class="text-xs font-sans font-semibold text-arbol">Utilidad Validada</p>
+          <p id="kpi-utilidad" class="text-3xl font-serif font-semibold text-arbol my-1.5">—</p>
+          <p id="kpi-utilidad-detalle" class="text-xs font-sans text-arbol/65">Sin valoraciones aún</p>
+        </article>
+      </div>
+
+      <div class="bg-white border border-arbol/15 rounded-sm p-6 shadow-sm space-y-4">
+        <div>
+          <h3 class="font-serif text-lg font-medium text-arbol">Historial de Uso en el Tiempo</h3>
+          <p class="text-xs font-sans text-arbol/65">Evolución de estimaciones realizadas en el período seleccionado</p>
+        </div>
+        <div class="relative h-60 w-full">
+          <canvas id="grafico-evolucion"></canvas>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 bg-white border border-arbol/15 rounded-sm p-6 shadow-sm space-y-4">
+          <div>
+            <h3 class="font-serif text-lg font-medium text-arbol">Mediana Estimada (P50) según Diámetro</h3>
+            <p class="text-xs font-sans text-arbol/65">Distribución de tus consultas separadas por mes fenológico</p>
+          </div>
+          <div class="relative h-60 w-full">
+            <canvas id="grafico-dispersion"></canvas>
+          </div>
+        </div>
+
+        <div class="bg-white border border-arbol/15 rounded-sm p-6 shadow-sm space-y-4 flex flex-col justify-between">
+          <div>
+            <h3 class="font-serif text-lg font-medium text-arbol">Valoración de Utilidad</h3>
+            <p class="text-xs font-sans text-arbol/65">Distribución de respuestas sobre tus estimaciones</p>
+          </div>
+          <div class="relative h-56 w-full flex items-center justify-center">
+            <canvas id="grafico-utilidad"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section
+      id="seccion-historial"
+      class="scroll-mt-8 pt-4 border-t border-arbol/20 space-y-6 transition-all duration-700 ease-out opacity-85 translate-y-3"
+    >
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-arbol/15 pb-3">
+        <div>
+          <span class="block text-l font-sans font-medium text-arbol/60">
+            Sección 02
+          </span>
+          <h2 class="font-serif text-xl font-medium text-arbol">
+            Registro Detallado de Consultas
+          </h2>
+        </div>
+        <button
+          type="button"
+          id="btn-ir-estadisticas"
+          class="self-start sm:self-auto inline-flex items-center gap-1.5 text-xs font-sans font-medium text-arbol border border-arbol/20 bg-white px-3 py-1.5 rounded-sm hover:bg-arbol hover:text-white hover:border-arbol transition-colors cursor-pointer"`        >
+          <span>Volver a gráficos</span>
+          <span aria-hidden="true">↑</span>
+        </button>
+      </div>
+
+      <div class="w-full bg-white border border-arbol/15 rounded-sm shadow-sm overflow-hidden">
+        <div class="px-4 sm:px-6 py-4 border-b border-arbol/10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 bg-neutral-50/60">
+          <h3 class="font-serif text-lg font-medium text-arbol">
+            Historial de consultas realizadas
+          </h3>
+          <span id="contador-consultas" class="text-xs font-sans text-arbol/70">
+            0 registros
+          </span>
+        </div>
+
+        <div id="estado-vacio" class="hidden p-8 sm:p-10 text-center space-y-3">
+          <p class="font-serif text-base text-arbol/80">
+            No existen estimaciones registradas para el período seleccionado.
+          </p>
+          <p class="text-xs font-sans text-arbol/60">
+            Prueba cambiando el filtro superior o realiza una nueva estimación de carga frutal.
+          </p>
+        </div>
+
+        <div id="contenedor-tabla" class="hidden w-full overflow-x-auto">
+          <table class="w-full min-w-[640px] text-left border-collapse">
+            <thead>
+              <tr class="border-b border-arbol/10 text-xs font-sans font-medium text-arbol/65 bg-neutral-50/40 whitespace-nowrap">
+                <th class="py-3 px-4 sm:px-6">Fecha</th>
+                <th class="py-3 px-4">Mes</th>
+                <th class="py-3 px-4">Diámetro</th>
+                <th class="py-3 px-4">Mediana (Ref.)</th>
+                <th class="py-3 px-4">Rango (Q10 – Q90)</th>
+                <th class="py-3 px-4 sm:px-6 text-right">¿Fue útil?</th>
+              </tr>
+            </thead>
+            <tbody id="cuerpo-historial" class="divide-y divide-arbol/10 text-sm font-sans text-arbol/90"></tbody>
+          </table>
+        </div>
+
+        <div id="barra-paginacion" class="hidden px-4 sm:px-6 py-3.5 border-t border-arbol/10 bg-neutral-50/40 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <span id="info-pagina" class="text-xs font-sans text-arbol/70">
+            Mostrando 1–12 de 0
+          </span>
+          <div class="inline-flex items-center gap-2">
+            <button
+              type="button"
+              id="btn-pagina-anterior"
+              class="px-3 py-1.5 text-xs font-sans border border-arbol/20 rounded-sm text-arbol hover:bg-neutral-100 transition-colors disabled:opacity-40 disabled:pointer-events-none cursor-pointer"
+            >
+              Anterior
+            </button>
+            <span id="indicador-pagina" class="text-xs font-sans font-medium text-arbol/80 px-2">
+              1 / 1
+            </span>
+            <button
+              type="button"
+              id="btn-pagina-siguiente"
+              class="px-3 py-1.5 text-xs font-sans border border-arbol/20 rounded-sm text-arbol hover:bg-neutral-100 transition-colors disabled:opacity-40 disabled:pointer-events-none cursor-pointer"
+            >
+              Siguiente
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -109,10 +235,21 @@ import Layout from "../layouts/Layout.astro";
 <script>
   import { obtenerHistorialUsuario, valorarEstimacion, type FilaEstimacion } from "../lib/estimaciones";
 import { protegerRuta } from "../lib/guard";
+import {
+actualizarGraficoUtilidad,
+calcularResumenOperativo,
+extraerCatalogoFechas,
+filtrarRegistrosPorPeriodo,
+renderizarGraficosPanel,
+type FiltroPanel,
+type OpcionMesPanel,
+} from "../lib/panelEstadisticas";
 
   const ELEMENTOS_POR_PAGINA = 12;
-  let registrosTotales: FilaEstimacion[] = [];
+  let registrosOriginales: FilaEstimacion[] = [];
+  let registrosFiltrados: FilaEstimacion[] = [];
   let paginaActual = 1;
+  let catalogoMesesPorAnio: Record<string, OpcionMesPanel[]> = {};
 
   function formatearFecha(iso: string): string {
     return new Date(iso).toLocaleDateString("es-CL", {
@@ -126,6 +263,95 @@ import { protegerRuta } from "../lib/guard";
 
   function nombreMes(mes: number): string {
     return mes === 2 ? "Febrero" : mes === 12 ? "Diciembre" : String(mes);
+  }
+
+  function poblarOpcionesAnios(anios: string[], mesesPorAnio: Record<string, OpcionMesPanel[]>) {
+    catalogoMesesPorAnio = mesesPorAnio;
+    if (anios.length === 0) return;
+
+    const selectPrincipal = document.querySelector<HTMLSelectElement>("#filtro-principal")!;
+    const grupo = document.createElement("optgroup");
+    grupo.label = "Por año";
+
+    for (const anio of anios) {
+      const opt = document.createElement("option");
+      opt.value = `anio:${anio}`;
+      opt.textContent = `Año ${anio}`;
+      grupo.appendChild(opt);
+    }
+
+    selectPrincipal.appendChild(grupo);
+  }
+
+  function actualizarSelectorMeses(anio: string) {
+    const selectMes = document.querySelector<HTMLSelectElement>("#filtro-mes")!;
+    selectMes.replaceChildren();
+
+    const optTodos = document.createElement("option");
+    optTodos.value = "todos";
+    optTodos.textContent = "Todo el año";
+    selectMes.appendChild(optTodos);
+
+    const meses = catalogoMesesPorAnio[anio] ?? [];
+    for (const m of meses) {
+      const opt = document.createElement("option");
+      opt.value = m.numero;
+      opt.textContent = m.etiqueta;
+      selectMes.appendChild(opt);
+    }
+  }
+
+  function resolverFiltroActual(): FiltroPanel {
+    const valPrincipal = document.querySelector<HTMLSelectElement>("#filtro-principal")!.value;
+    if (valPrincipal.startsWith("anio:")) {
+      const anio = valPrincipal.slice(5);
+      const valMes = document.querySelector<HTMLSelectElement>("#filtro-mes")!.value;
+      if (valMes !== "todos") {
+        return `mes:${anio}-${valMes}`;
+      }
+      return `anio:${anio}`;
+    }
+    return valPrincipal as FiltroPanel;
+  }
+
+  function refrescarTarjetasKpi() {
+    const resumen = calcularResumenOperativo(registrosFiltrados);
+
+    document.querySelector<HTMLElement>("#kpi-total")!.textContent = String(resumen.total);
+    document.querySelector<HTMLElement>("#kpi-ultima-fecha")!.textContent =
+      resumen.ultimaFecha ? `Última actividad: ${resumen.ultimaFecha}` : "Sin actividad en el período";
+
+    document.querySelector<HTMLElement>("#kpi-campanas")!.textContent =
+      `${resumen.febrero} Feb · ${resumen.diciembre} Dic`;
+
+    const kpiUtilidad = document.querySelector<HTMLElement>("#kpi-utilidad")!;
+    const kpiUtilidadDetalle = document.querySelector<HTMLElement>("#kpi-utilidad-detalle")!;
+    const evaluadas = resumen.utiles + resumen.noUtiles;
+
+    if (resumen.porcentajeUtil !== null) {
+      kpiUtilidad.textContent = `${resumen.porcentajeUtil}%`;
+      kpiUtilidadDetalle.textContent = `${resumen.utiles} de ${evaluadas} valoradas como útiles`;
+    } else {
+      kpiUtilidad.textContent = "—";
+      kpiUtilidadDetalle.textContent = `0 de ${resumen.total} valoradas`;
+    }
+  }
+
+  function aplicarFiltroYActualizarVista() {
+    const filtro = resolverFiltroActual();
+    registrosFiltrados = filtrarRegistrosPorPeriodo(registrosOriginales, filtro);
+    paginaActual = 1;
+
+    refrescarTarjetasKpi();
+    renderizarPagina();
+
+    const canvasEvolucion = document.querySelector<HTMLCanvasElement>("#grafico-evolucion");
+    const canvasDispersion = document.querySelector<HTMLCanvasElement>("#grafico-dispersion");
+    const canvasUtilidad = document.querySelector<HTMLCanvasElement>("#grafico-utilidad");
+
+    if (canvasEvolucion && canvasDispersion && canvasUtilidad) {
+      renderizarGraficosPanel(canvasEvolucion, canvasDispersion, canvasUtilidad, registrosFiltrados);
+    }
   }
 
   function crearCelda(texto: string, clases: string): HTMLTableCellElement {
@@ -143,8 +369,8 @@ import { protegerRuta } from "../lib/guard";
       const etiqueta = document.createElement("span");
       etiqueta.textContent = item.util ? "Sí" : "No";
       etiqueta.className = item.util
-        ? "text-xs font-mono px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200"
-        : "text-xs font-mono px-2 py-0.5 rounded bg-red-50 text-red-800 border border-red-200";
+        ? "text-xs font-sans font-medium px-2.5 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200"
+        : "text-xs font-sans font-medium px-2.5 py-0.5 rounded bg-red-50 text-red-800 border border-red-200";
       td.appendChild(etiqueta);
       return td;
     }
@@ -155,12 +381,12 @@ import { protegerRuta } from "../lib/guard";
     const btnSi = document.createElement("button");
     btnSi.type = "button";
     btnSi.textContent = "Sí";
-    btnSi.className = "px-2.5 py-1 text-xs font-mono border border-arbol/20 rounded hover:bg-arbol hover:text-white transition-colors cursor-pointer";
+    btnSi.className = "px-2.5 py-1 text-xs font-sans font-medium border border-arbol/20 rounded hover:bg-arbol hover:text-white transition-colors cursor-pointer";
 
     const btnNo = document.createElement("button");
     btnNo.type = "button";
     btnNo.textContent = "No";
-    btnNo.className = "px-2.5 py-1 text-xs font-mono border border-arbol/20 rounded hover:bg-neutral-200 transition-colors cursor-pointer";
+    btnNo.className = "px-2.5 py-1 text-xs font-sans font-medium border border-arbol/20 rounded hover:bg-neutral-200 transition-colors cursor-pointer";
 
     const manejarVoto = async (valor: boolean) => {
       btnSi.disabled = true;
@@ -168,12 +394,15 @@ import { protegerRuta } from "../lib/guard";
       const ok = await valorarEstimacion(item.id, valor);
       if (ok) {
         item.util = valor;
+        refrescarTarjetasKpi();
+        actualizarGraficoUtilidad(registrosFiltrados);
+
         td.replaceChildren();
         const badge = document.createElement("span");
         badge.textContent = valor ? "Sí" : "No";
         badge.className = valor
-          ? "text-xs font-mono px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200"
-          : "text-xs font-mono px-2 py-0.5 rounded bg-red-50 text-red-800 border border-red-200";
+          ? "text-xs font-sans font-medium px-2.5 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200"
+          : "text-xs font-sans font-medium px-2.5 py-0.5 rounded bg-red-50 text-red-800 border border-red-200";
         td.appendChild(badge);
       } else {
         btnSi.disabled = false;
@@ -200,7 +429,7 @@ import { protegerRuta } from "../lib/guard";
     const btnAnterior = document.querySelector<HTMLButtonElement>("#btn-pagina-anterior")!;
     const btnSiguiente = document.querySelector<HTMLButtonElement>("#btn-pagina-siguiente")!;
 
-    const total = registrosTotales.length;
+    const total = registrosFiltrados.length;
     contador.textContent = `${total} ${total === 1 ? "registro" : "registros"}`;
 
     if (total === 0) {
@@ -216,7 +445,7 @@ import { protegerRuta } from "../lib/guard";
 
     const inicio = (paginaActual - 1) * ELEMENTOS_POR_PAGINA;
     const fin = Math.min(inicio + ELEMENTOS_POR_PAGINA, total);
-    const visibles = registrosTotales.slice(inicio, fin);
+    const visibles = registrosFiltrados.slice(inicio, fin);
 
     tbody.replaceChildren();
     for (const item of visibles) {
@@ -230,9 +459,9 @@ import { protegerRuta } from "../lib/guard";
           : "-";
 
       tr.append(
-        crearCelda(formatearFecha(item.creado_en), "py-3.5 px-4 sm:px-6 text-xs font-mono text-arbol/70 whitespace-nowrap"),
+        crearCelda(formatearFecha(item.creado_en), "py-3.5 px-4 sm:px-6 text-xs font-sans text-arbol/70 whitespace-nowrap"),
         crearCelda(nombreMes(item.mes), "py-3.5 px-4 font-serif whitespace-nowrap"),
-        crearCelda(`${Number(item.diametro).toFixed(2)} m`, "py-3.5 px-4 font-mono text-xs whitespace-nowrap"),
+        crearCelda(`${Number(item.diametro).toFixed(2)} m`, "py-3.5 px-4 text-xs font-sans whitespace-nowrap"),
         crearCelda(medianaTxt, "py-3.5 px-4 font-semibold text-arbol whitespace-nowrap"),
         crearCelda(rangoTxt, "py-3.5 px-4 text-xs text-arbol/75 whitespace-nowrap"),
         crearControlUtilidad(item)
@@ -255,6 +484,37 @@ import { protegerRuta } from "../lib/guard";
     }
   }
 
+  function inicializarNavegacionSecciones() {
+    const btnIrHistorial = document.querySelector<HTMLButtonElement>("#btn-ir-historial");
+    const btnIrEstadisticas = document.querySelector<HTMLButtonElement>("#btn-ir-estadisticas");
+    const secStats = document.querySelector<HTMLElement>("#seccion-estadisticas");
+    const secHist = document.querySelector<HTMLElement>("#seccion-historial");
+
+    if (!btnIrHistorial || !btnIrEstadisticas || !secStats || !secHist) return;
+
+    btnIrHistorial.addEventListener("click", () => {
+      secHist.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    btnIrEstadisticas.addEventListener("click", () => {
+      secStats.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            secHist.classList.remove("opacity-85", "translate-y-3");
+            secHist.classList.add("opacity-100", "translate-y-0");
+          }
+        }
+      },
+      { threshold: 0.1 }
+    );
+
+    observer.observe(secHist);
+  }
+
   async function inicializarVista() {
     const estado = await protegerRuta();
 
@@ -264,6 +524,25 @@ import { protegerRuta } from "../lib/guard";
         correoSpan.textContent = estado.correo;
       }
 
+      const selectPrincipal = document.querySelector<HTMLSelectElement>("#filtro-principal")!;
+      const contenedorMes = document.querySelector<HTMLElement>("#contenedor-filtro-mes")!;
+      const selectMes = document.querySelector<HTMLSelectElement>("#filtro-mes")!;
+
+      selectPrincipal.addEventListener("change", () => {
+        const val = selectPrincipal.value;
+        if (val.startsWith("anio:")) {
+          actualizarSelectorMeses(val.slice(5));
+          contenedorMes.classList.remove("hidden");
+        } else {
+          contenedorMes.classList.add("hidden");
+        }
+        aplicarFiltroYActualizarVista();
+      });
+
+      selectMes.addEventListener("change", () => {
+        aplicarFiltroYActualizarVista();
+      });
+
       document.querySelector<HTMLButtonElement>("#btn-pagina-anterior")?.addEventListener("click", () => {
         if (paginaActual > 1) {
           paginaActual--;
@@ -272,18 +551,22 @@ import { protegerRuta } from "../lib/guard";
       });
 
       document.querySelector<HTMLButtonElement>("#btn-pagina-siguiente")?.addEventListener("click", () => {
-        const totalPaginas = Math.ceil(registrosTotales.length / ELEMENTOS_POR_PAGINA);
+        const totalPaginas = Math.ceil(registrosFiltrados.length / ELEMENTOS_POR_PAGINA);
         if (paginaActual < totalPaginas) {
           paginaActual++;
           renderizarPagina();
         }
       });
 
-      registrosTotales = await obtenerHistorialUsuario(estado.usuarioId);
-      renderizarPagina();
+      registrosOriginales = await obtenerHistorialUsuario(estado.usuarioId);
+      const { anios, mesesPorAnio } = extraerCatalogoFechas(registrosOriginales);
+      poblarOpcionesAnios(anios, mesesPorAnio);
 
       document.querySelector<HTMLElement>("#contenedor-skeleton")?.classList.add("hidden");
       document.querySelector<HTMLElement>("#contenido-panel")?.classList.remove("hidden");
+
+      aplicarFiltroYActualizarVista();
+      inicializarNavegacionSecciones();
     }
   }
 

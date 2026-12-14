@@ -1,71 +1,236 @@
 ---
-import "../styles/global.css";
 import Layout from "../layouts/Layout.astro";
+import "../styles/global.css";
 
 const pilares = [
   {
-    t: "Monitoreo real",
-    d: "Hecho en base a un registro de 8 años de seguimiento biológico en terreno por parte del Felipe Carevic y su equipo de investigación, destacado Doctor en gestión ambiental chileno."
+    titulo: "Monitoreo biológico real",
+    detalle:
+      "Sustentado en un registro histórico de 8 años de seguimiento en terreno realizado por el Dr. Felipe Carevic y su equipo de investigación en gestión ambiental en la Pampa del Tamarugal."
   },
   {
-    t: "Metodología CRISP-DM",
-    d: "Estructurado en un ciclo formal de minería de datos, desde la comprensión y depuración de registros históricos hasta el despliegue de un modelo en producción."
+    titulo: "Metodología CRISP-DM",
+    detalle:
+      "Estructurado bajo un ciclo formal de minería de datos: comprensión del dominio forestal, depuración de mediciones dasométricas, modelado cuantílico y validación reproducible."
   },
   {
-    t: "Impacto ambiental",
-    d: "Transformamos mediciones de la especie en estimaciones de biomasa frutal para respaldar planes de trasplante, manejo y reforestación."
+    titulo: "Impacto ambiental aplicado",
+    detalle:
+      "Transformamos variables de copa y fenología en estimaciones de biomasa frutal (P10 – P90) para respaldar decisiones de manejo, conservación y reforestación."
+  }
+];
+
+const etapasArquitectura = [
+  {
+    paso: "01",
+    titulo: "Datos dasométricos en terreno",
+    descripcion:
+      "Registros longitudinales de diámetro de copa a 1,20 m y producción frutal en campañas fenológicas clave de diciembre y febrero."
+  },
+  {
+    paso: "02",
+    titulo: "Modelado cuantílico en Python",
+    descripcion:
+      "Entrenamiento y serialización de modelos supervisados capaces de estimar tanto la mediana (P50) como los márgenes de incertidumbre (Q10 y Q90)."
+  },
+  {
+    paso: "03",
+    titulo: "API desacoplada y persistencia",
+    descripcion:
+      "Servicio de inferencia construido en FastAPI conectado a PostgreSQL en Supabase con políticas de seguridad por fila (RLS) para trazabilidad de consultas."
+  },
+  {
+    paso: "04",
+    titulo: "Interfaz editorial y contenedores",
+    descripcion:
+      "Aplicación web desarrollada en Astro y TypeScript, empaquetada mediante Docker Compose para garantizar portabilidad y despliegue reproducible."
   }
 ];
 ---
 
-<Layout>
-<section id="proyecto" class="w-full bg-desierto text-arbol px-6 sm:px-12 md:px-16 py-20 sm:py-28 border-t border-trazo/40">
-  <div class="max-w-7xl mx-auto space-y-16">
-    
-    <div class="max-w-3xl space-y-4">
+<Layout title="Sobre el proyecto · HarvesTam - Edu">
+  <main id="proyecto" class="w-full bg-desierto text-arbol px-6 sm:px-12 md:px-16 py-16 sm:py-24 overflow-hidden">
+    <div class="max-w-7xl mx-auto space-y-24">
       
-      <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-normal leading-tight">
-        El proyecto HarvesTam · Edu
-      </h2>
+      <section class="space-y-14">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end border-b border-arbol/15 pb-12">
+          <div class="lg:col-span-8 space-y-5">
+            <p class="proyecto-reveal text-xs sm:text-sm font-sans font-medium tracking-wide uppercase text-arbol/65" style="--delay: 0ms;">
+              Iniciativa de Titulación · Ingeniería en Informática · Duoc UC Melipilla
+            </p>
 
-      <p class="text-base sm:text-lg text-arbol/85 leading-relaxed">
-        Desarrollado como iniciativa de titulación en Ingeniería en Informática (Sede Duoc UC Melipilla), el sistema trata campos de la ciencia de datos, arquitectura y desarrollo de software para apoyar decisiones frente a la degradación del bosque nativo en el norte árido de Chile.
-      </p>
-    </div>
+            <h1 class="proyecto-reveal font-serif font-normal text-5xl sm:text-6xl md:text-7xl tracking-tight leading-[0.95]" style="--delay: 100ms;">
+              El proyecto <span class="italic">HarvesTam · Edu</span>
+            </h1>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 sm:gap-12 pt-6">
-      {pilares.map((p) => (
-        <article class="border-t border-arbol/30 pt-6 space-y-3">
-          <h3 class="font-serif text-xl sm:text-2xl font-medium text-arbol">
-            {p.t}
-          </h3>
-          <p class="text-sm sm:text-base text-arbol/80 leading-relaxed font-sans">
-            {p.d}
+            <p class="proyecto-reveal text-base sm:text-lg md:text-xl text-arbol/85 max-w-3xl font-sans leading-relaxed pt-2" style="--delay: 200ms;">
+              Un puente entre la ciencia de datos, la arquitectura de software y la ecología árida para apoyar la toma de decisiones frente al retroceso del bosque nativo de <em class="font-serif italic text-arbol">Prosopis tamarugo</em> en el norte de Chile.
+            </p>
+          </div>
+
+          <aside class="proyecto-reveal lg:col-span-4 bg-white/60 border border-arbol/15 rounded-sm p-6 space-y-4" style="--delay: 280ms;">
+            <div class="flex items-center justify-between border-b border-arbol/10 pb-2.5 text-xs font-sans">
+              <span class="font-semibold text-arbol">Ficha Técnica</span>
+              <span class="text-arbol/65">2026</span>
+            </div>
+            <dl class="space-y-3 text-sm font-sans">
+              <div class="flex justify-between gap-4">
+                <dt class="text-arbol/65">Especie objetivo</dt>
+                <dd class="font-serif italic font-medium text-arbol text-right">Prosopis tamarugo</dd>
+              </div>
+              <div class="flex justify-between gap-4">
+                <dt class="text-arbol/65">Base empírica</dt>
+                <dd class="font-medium text-arbol text-right">8 años en terreno</dd>
+              </div>
+              <div class="flex justify-between gap-4">
+                <dt class="text-arbol/65">Enfoque analítico</dt>
+                <dd class="font-medium text-arbol text-right">Regresión cuantílica</dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+
+        <div class="space-y-6">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-sans font-semibold tracking-wide uppercase text-arbol/60">
+              01 · Fundamentos de la Investigación
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8 sm:gap-10">
+            {pilares.map((p, idx) => (
+              <article
+                class="proyecto-reveal group bg-white/55 hover:bg-white border border-arbol/15 hover:border-arbol/35 rounded-sm p-6 sm:p-8 space-y-4 transition-all duration-300 shadow-xs"
+                style={`--delay: ${320 + idx * 90}ms;`}
+              >
+                
+                <h2 class="font-serif text-2xl font-medium text-arbol">
+                  {p.titulo}
+                </h2>
+                <p class="text-sm sm:text-base text-arbol/80 leading-relaxed font-sans">
+                  {p.detalle}
+                </p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section class="scroll-reveal space-y-8 border-t border-arbol/15 pt-16 opacity-0 translate-y-4 transition-all duration-700 ease-out">
+        <div class="max-w-2xl space-y-2">
+          <span class="text-xs font-sans font-semibold tracking-wide uppercase text-arbol/60">
+            02 · Del Dato en Terreno al Despliegue
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-normal text-arbol">
+            Arquitectura y Flujo de Trabajo
+          </h2>
+          <p class="text-sm sm:text-base font-sans text-arbol/75">
+            Cada predicción entregada al usuario atraviesa cuatro capas diseñadas para mantener trazabilidad científica y disponibilidad operativa.
           </p>
-        </article>
-      ))}
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {etapasArquitectura.map((etapa) => (
+            <article class="bg-white border border-arbol/15 rounded-sm p-6 flex flex-col justify-between space-y-6 hover:border-arbol/40 transition-colors shadow-xs">
+              <div class="space-y-3">
+                <span class="inline-block font-serif italic text-2xl text-arbol/45">
+                  {etapa.paso}
+                </span>
+                <h3 class="font-serif text-xl font-medium text-arbol leading-snug">
+                  {etapa.titulo}
+                </h3>
+                <p class="text-sm font-sans text-arbol/80 leading-relaxed">
+                  {etapa.descripcion}
+                </p>
+              </div>
+              <div class="h-[1px] w-full bg-arbol/10"></div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="scroll-reveal opacity-0 translate-y-4 transition-all duration-700 ease-out">
+        <div class="bg-arbol text-desierto p-8 sm:p-12 rounded-sm shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+          <div class="space-y-3 max-w-2xl">
+            <span class="text-xs font-sans font-medium tracking-wide uppercase text-desierto/70">
+              03 · Ciencia Abierta y Reproducibilidad
+            </span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-normal text-desierto">
+              Compromiso con el Software Libre
+            </h2>
+            <p class="text-sm sm:text-base text-desierto/85 leading-relaxed font-sans">
+              Toda la pila tecnológica se sustenta bajo estándares abiertos: contenedores Docker, backend desacoplado con FastAPI, frontend en Astro y modelos serializados sin dependencias privativas.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-4 shrink-0">
+            <a
+              href="/estimar"
+              class="group inline-flex items-center justify-center gap-2 px-6 py-3 bg-desierto text-arbol font-sans font-medium text-sm rounded-sm hover:bg-white transition-colors"
+            >
+              <span>Probar estimador</span>
+              <span aria-hidden="true" class="transition-transform duration-200 group-hover:translate-x-1">→</span>
+            </a>
+
+            <a
+              href="/#especie"
+              class="inline-flex items-center justify-center px-5 py-3 border border-desierto/35 text-desierto font-sans font-medium text-sm rounded-sm hover:bg-desierto/10 transition-colors"
+            >
+              Contexto de la especie
+            </a>
+          </div>
+        </div>
+      </section>
+
     </div>
-
-    <div class="bg-arbol/5 border border-trazo/60 p-6 sm:p-8 rounded-sm flex flex-col md:flex-row md:items-center justify-between gap-6">
-      <div class="space-y-1">
-        <h4 class="font-serif text-lg font-medium text-arbol">
-          Compromiso con el Software Libre y la Reproducibilidad
-        </h4>
-        <p class="text-sm text-arbol/75 max-w-2xl font-sans">
-          Toda la pila tecnológica se sustenta bajo herramientas abiertas: contenedores Docker, backend desacoplado con FastAPI y modelos serializados sin dependencias privativas.
-        </p>
-      </div>
-
-      <div class="flex-shrink-0">
-        <a
-          href="/#especie"
-          class="inline-flex items-center text-sm font-medium text-arbol border-b border-arbol pb-0.5 hover:opacity-75 transition-opacity"
-        >
-          Ver contexto de la especie
-        </a>
-      </div>
-    </div>
-
-  </div>
-</section>
+  </main>
 </Layout>
+
+<style>
+  @keyframes revelarProyecto {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .proyecto-reveal {
+    opacity: 0;
+    animation: revelarProyecto 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation-delay: var(--delay, 0ms);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .proyecto-reveal {
+      opacity: 1;
+      animation: none;
+    }
+    .scroll-reveal {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+</style>
+
+<script>
+  const bloquesScroll = document.querySelectorAll<HTMLElement>(".scroll-reveal");
+
+  const observador = new IntersectionObserver(
+    (entradas) => {
+      for (const entrada of entradas) {
+        if (entrada.isIntersecting) {
+          entrada.target.classList.remove("opacity-0", "translate-y-4");
+          entrada.target.classList.add("opacity-100", "translate-y-0");
+          observador.unobserve(entrada.target);
+        }
+      }
+    },
+    { threshold: 0.12 }
+  );
+
+  bloquesScroll.forEach((bloque) => observador.observe(bloque));
+</script>

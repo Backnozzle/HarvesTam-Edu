@@ -1,39 +1,108 @@
 ---
 ---
 
-<section class="relative min-h-[calc(100svh-5rem)] bg-desierto text-arbol px-6 sm:px-12 md:px-16 py-12 sm:py-20 lg:py-24 flex flex-col justify-center">
-  <div class="max-w-7xl mx-auto w-full flex flex-col justify-center">
-    
-    <p class="text-xs sm:text-sm md:text-base font-medium tracking-wide uppercase opacity-75 mb-4">
-      Especie endémica del norte de Chile
-    </p>
-
-    <h1 class="font-serif font-normal text-6xl sm:text-8xl md:text-9xl lg:text-[10rem] tracking-tight leading-[0.9] select-none">
-      <span class="block italic">El</span>
-      <span class="block italic pl-6 sm:pl-16 md:pl-28">tamarugo</span>
-    </h1>
-
-    <p class="mt-8 text-base sm:text-xl md:text-2xl text-arbol/90 max-w-2xl font-normal leading-relaxed text-justify">
-      Capaz de prosperar en el desierto más árido del mundo, el tamarugo enfrenta hoy un retroceso crítico por la actividad humana. 
-      A partir de 8 años de seguimiento biológico en terreno, nuestra tarea es estimar la producción frutal del árbol para apoyar el rescate de la especie.
-    </p>
-
-    <!-- Botones -->
-    <div class="mt-10 flex flex-wrap items-center gap-4 sm:gap-6">
-      <a
-        href="/estimar"
-        class="inline-flex items-center justify-center px-6 py-3.5 bg-arbol text-desierto font-medium text-sm sm:text-base rounded-sm shadow-sm hover:bg-arbolHover hover:-translate-y-0.5 transition-all duration-200"
-      >
-        Estimar carga frutal
-      </a>
-
-      <a
-        href="#especie"
-        class="inline-flex items-center justify-center px-4 py-3 text-arbol font-medium text-sm sm:text-base relative border-b border-arbol hover:opacity-75 transition-opacity"
-      >
-        Conocer la especie
-      </a>
-    </div>
-
+<section class="relative min-h-[calc(100svh-5rem)] bg-desierto text-arbol px-6 sm:px-12 md:px-16 py-12 sm:py-16 lg:py-20 flex flex-col justify-center overflow-hidden">
+  <div class="hero-reveal pointer-events-none select-none absolute inset-0 lg:left-[44%] overflow-hidden" style="--delay: 180ms;">
+    <img
+      src="/tamarugo.webp"
+      alt=""
+      loading="eager"
+      decoding="async"
+      aria-hidden="true"
+      class="w-full h-full object-cover object-center opacity-30 lg:opacity-100 scale-[1.01] transition-transform duration-1000 ease-out"
+    />
+    <div class="hidden lg:block absolute inset-0 bg-gradient-to-r from-desierto via-desierto/30 via-25% to-transparent"></div>
+    <div class="hidden lg:block absolute inset-x-0 top-0 h-10 bg-gradient-to-b from-desierto/40 to-transparent"></div>
+    <div class="hidden lg:block absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-desierto/85 to-transparent"></div>
+    <div class="lg:hidden absolute inset-0 bg-desierto/75"></div>
   </div>
+
+  <div class="relative z-10 max-w-7xl mx-auto w-full">
+    <div class="max-w-xl flex flex-col justify-center">
+      <p class="hero-reveal text-xs sm:text-sm md:text-base font-sans font-medium tracking-wide uppercase text-arbol/75 mb-4" style="--delay: 0ms;">
+        Especie endémica del norte de Chile · Prosopis tamarugo
+      </p>
+
+      <h1 class="font-serif font-normal text-6xl sm:text-8xl md:text-9xl lg:text-[9.5rem] tracking-tight leading-[0.88] select-none">
+        <span class="hero-reveal block italic" style="--delay: 100ms;">El</span>
+        <span class="hero-reveal block italic pl-6 sm:pl-14 md:pl-20" style="--delay: 200ms;">tamarugo</span>
+      </h1>
+
+      <p class="hero-reveal mt-8 text-base sm:text-lg md:text-xl text-arbol/95 max-w-lg font-sans font-normal leading-relaxed" style="--delay: 320ms;">
+        Capaz de prosperar en el desierto más árido del mundo, el tamarugo enfrenta hoy un retroceso crítico por la actividad humana. 
+        A partir de 8 años de seguimiento biológico en terreno, nuestra tarea es estimar la producción frutal del árbol para apoyar el rescate de la especie.
+      </p>
+
+      <div class="hero-reveal mt-10 flex flex-wrap items-center gap-5 sm:gap-7" style="--delay: 420ms;">
+        <a
+          href="/estimar"
+          class="group inline-flex items-center justify-center gap-2.5 px-6 py-3.5 bg-arbol text-desierto font-sans font-medium text-sm sm:text-base rounded-sm shadow-sm hover:bg-arbolHover hover:-translate-y-0.5 transition-all duration-200"
+        >
+          <span>Estimar carga frutal</span>
+          <span aria-hidden="true" class="transition-transform duration-200 group-hover:translate-x-1">→</span>
+        </a>
+
+        <a
+          href="#especie"
+          class="group inline-flex items-center justify-center py-2 text-arbol font-sans font-medium text-sm sm:text-base relative"
+        >
+          <span>Conocer la especie</span>
+          <span class="absolute bottom-0 left-0 w-full h-[1px] bg-arbol/50 origin-left transition-transform duration-300 group-hover:bg-arbol group-hover:scale-x-105"></span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <a
+    href="#especie"
+    aria-label="Desplazar hacia abajo"
+    class="relative z-10 hidden sm:flex flex-col items-center gap-2 mt-12 lg:mt-0 lg:absolute lg:bottom-5 lg:left-1/2 lg:-translate-x-1/2 text-arbol/75 hover:text-arbol transition-colors"
+  >
+    <span class="text-[11px] font-sans tracking-widest uppercase">Explorar</span>
+    <span class="w-[1px] h-6 bg-arbol/40 overflow-hidden relative">
+      <span class="scroll-line block w-full h-1/2 bg-arbol"></span>
+    </span>
+  </a>
 </section>
+
+<style>
+  @keyframes revelarHero {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes pulsoLinea {
+    0% {
+      transform: translateY(-100%);
+    }
+    100% {
+      transform: translateY(200%);
+    }
+  }
+
+  .hero-reveal {
+    opacity: 0;
+    animation: revelarHero 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation-delay: var(--delay, 0ms);
+  }
+
+  .scroll-line {
+    animation: pulsoLinea 1.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-reveal {
+      opacity: 1;
+      animation: none;
+    }
+    .scroll-line {
+      animation: none;
+    }
+  }
+</style>
