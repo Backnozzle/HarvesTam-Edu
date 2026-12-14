@@ -6,7 +6,7 @@ const pilares = [
   {
     titulo: "Monitoreo biológico real",
     detalle:
-      "Sustentado en un registro histórico de 8 años de seguimiento en terreno realizado por el Dr. Felipe Carevic y su equipo de investigación en gestión ambiental en la Pampa del Tamarugal."
+      "Sustentado en un registro histórico de 8 años de seguimiento en terreno realizado por el Dr. Felipe Carevic y su equipo de investigación en gestión ambiental."
   },
   {
     titulo: "Metodología CRISP-DM",
@@ -31,7 +31,7 @@ const etapasArquitectura = [
     paso: "02",
     titulo: "Modelado cuantílico en Python",
     descripcion:
-      "Entrenamiento y serialización de modelos supervisados capaces de estimar tanto la mediana (P50) como los márgenes de incertidumbre (Q10 y Q90)."
+      "Regresor lineal cuantílico validado por árbol (GroupKFold) que estima mediana (P50) y banda P10–P90 con 83 % de cobertura."
   },
   {
     paso: "03",
@@ -41,7 +41,7 @@ const etapasArquitectura = [
   },
   {
     paso: "04",
-    titulo: "Interfaz editorial y contenedores",
+    titulo: "Interfaz y contenedores",
     descripcion:
       "Aplicación web desarrollada en Astro y TypeScript, empaquetada mediante Docker Compose para garantizar portabilidad y despliegue reproducible."
   }
@@ -68,31 +68,12 @@ const etapasArquitectura = [
             </p>
           </div>
 
-          <aside class="proyecto-reveal lg:col-span-4 bg-white/60 border border-arbol/15 rounded-sm p-6 space-y-4" style="--delay: 280ms;">
-            <div class="flex items-center justify-between border-b border-arbol/10 pb-2.5 text-xs font-sans">
-              <span class="font-semibold text-arbol">Ficha Técnica</span>
-              <span class="text-arbol/65">2026</span>
-            </div>
-            <dl class="space-y-3 text-sm font-sans">
-              <div class="flex justify-between gap-4">
-                <dt class="text-arbol/65">Especie objetivo</dt>
-                <dd class="font-serif italic font-medium text-arbol text-right">Prosopis tamarugo</dd>
-              </div>
-              <div class="flex justify-between gap-4">
-                <dt class="text-arbol/65">Base empírica</dt>
-                <dd class="font-medium text-arbol text-right">8 años en terreno</dd>
-              </div>
-              <div class="flex justify-between gap-4">
-                <dt class="text-arbol/65">Enfoque analítico</dt>
-                <dd class="font-medium text-arbol text-right">Regresión cuantílica</dd>
-              </div>
-            </dl>
-          </aside>
+          
         </div>
 
         <div class="space-y-6">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-sans font-semibold tracking-wide uppercase text-arbol/60">
+            <span class="text-xl font-sans font-semibold tracking-wide uppercase text-arbol/60">
               01 · Fundamentos de la Investigación
             </span>
           </div>
@@ -107,7 +88,7 @@ const etapasArquitectura = [
                 <h2 class="font-serif text-2xl font-medium text-arbol">
                   {p.titulo}
                 </h2>
-                <p class="text-sm sm:text-base text-arbol/80 leading-relaxed font-sans">
+                <p class="text-sm sm:text-base text-justify text-arbol/80 leading-relaxed font-sans">
                   {p.detalle}
                 </p>
               </article>
@@ -118,15 +99,13 @@ const etapasArquitectura = [
 
       <section class="scroll-reveal space-y-8 border-t border-arbol/15 pt-16 opacity-0 translate-y-4 transition-all duration-700 ease-out">
         <div class="max-w-2xl space-y-2">
-          <span class="text-xs font-sans font-semibold tracking-wide uppercase text-arbol/60">
+          <span class="text-xl font-sans font-semibold tracking-wide uppercase text-arbol/60">
             02 · Del Dato en Terreno al Despliegue
           </span>
           <h2 class="font-serif text-3xl sm:text-4xl font-normal text-arbol">
             Arquitectura y Flujo de Trabajo
           </h2>
-          <p class="text-sm sm:text-base font-sans text-arbol/75">
-            Cada predicción entregada al usuario atraviesa cuatro capas diseñadas para mantener trazabilidad científica y disponibilidad operativa.
-          </p>
+          
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -139,7 +118,7 @@ const etapasArquitectura = [
                 <h3 class="font-serif text-xl font-medium text-arbol leading-snug">
                   {etapa.titulo}
                 </h3>
-                <p class="text-sm font-sans text-arbol/80 leading-relaxed">
+                <p class="text-sm text-justify font-sans text-arbol/80 leading-relaxed">
                   {etapa.descripcion}
                 </p>
               </div>
@@ -152,7 +131,7 @@ const etapasArquitectura = [
       <section class="scroll-reveal opacity-0 translate-y-4 transition-all duration-700 ease-out">
         <div class="bg-arbol text-desierto p-8 sm:p-12 rounded-sm shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-8">
           <div class="space-y-3 max-w-2xl">
-            <span class="text-xs font-sans font-medium tracking-wide uppercase text-desierto/70">
+            <span class="text-l font-sans font-medium tracking-wide uppercase text-desierto/70">
               03 · Ciencia Abierta y Reproducibilidad
             </span>
             <h2 class="font-serif text-2xl sm:text-3xl font-normal text-desierto">
