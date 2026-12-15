@@ -5,6 +5,7 @@ import { validarClave, validarCorreo } from "./validaciones";
 export interface ResultadoAuth {
     ok: boolean;
     mensaje: string;
+    requiereConfirmacion?: boolean;
 }
 
 export interface ResultadoLogin extends ResultadoAuth {
@@ -27,10 +28,19 @@ export async function registrarUsuario(correo: string, clave: string): Promise<R
     const { data, error } = await supabase.auth.signUp({
         email: correoLimpio,
         password: clave,
+        options: {
+            emailRedirectTo: `${window.location.origin}/login`,
+        },
     });
 
     if (error) {
         console.error(error);
+        if (error.message.toLowerCase().includes("rate limit")) {
+            return {
+                ok: false,
+                mensaje: "Límite de correos alcanzado. Por favor, espera unos minutos.",
+            };
+        }
         return {
             ok: false,
             mensaje: "No se pudo registrar la cuenta. Intenta más tarde.",
@@ -44,6 +54,15 @@ export async function registrarUsuario(correo: string, clave: string): Promise<R
         };
     }
 
+    if (!data.session) {
+        return {
+            ok: true,
+            requiereConfirmacion: true,
+            mensaje:
+                "Cuenta creada. Revisa tu correo electrónico y haz clic en el enlace para activarla antes de iniciar sesión.",
+        };
+    }
+
     return {
         ok: true,
         mensaje: "Cuenta creada con éxito. Redirigiendo al panel...",
@@ -53,7 +72,6 @@ export async function registrarUsuario(correo: string, clave: string): Promise<R
 export async function iniciarSesion(correo: string, clave: string): Promise<ResultadoLogin> {
     const correoLimpio = correo.trim().toLowerCase();
 
-    // Validación básica sintáctica antes de pegarle al endpoint
     const checkCorreo = validarCorreo(correoLimpio);
     if (!checkCorreo.valido) {
         return { ok: false, mensaje: "Ingresa un correo con formato válido.", rol: null };
@@ -69,6 +87,13 @@ export async function iniciarSesion(correo: string, clave: string): Promise<Resu
     });
 
     if (error || !data.user) {
+        if (error?.message.toLowerCase().includes("email not confirmed")) {
+            return {
+                ok: false,
+                mensaje: "Debes confirmar tu correo electrónico antes de iniciar sesión. Revisa tu bandeja de entrada.",
+                rol: null,
+            };
+        }
         return { ok: false, mensaje: "Correo o contraseña incorrectos.", rol: null };
     }
 
@@ -85,7 +110,6 @@ export async function iniciarSesion(correo: string, clave: string): Promise<Resu
     return { ok: true, mensaje: "", rol: perfil.rol };
 }
 
-// Solicita el correo con el enlace mágico
 export async function recuperarClave(correo: string): Promise<ResultadoAuth> {
     const correoLimpio = correo.trim().toLowerCase();
     const check = validarCorreo(correoLimpio);
@@ -93,7 +117,6 @@ export async function recuperarClave(correo: string): Promise<ResultadoAuth> {
         return { ok: false, mensaje: "Ingresa un correo electrónico válido." };
     }
 
-    // Redirige a la página interna donde el usuario ingresará su nueva clave
     const { error } = await supabase.auth.resetPasswordForEmail(correoLimpio, {
         redirectTo: `${window.location.origin}/restablecer-clave`,
     });

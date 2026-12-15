@@ -192,10 +192,12 @@ import { redirigirSiAutenticado } from "../lib/guard";
         const res = await registrarUsuario(correo, clave);
         if (!res.ok) {
           mostrarAlerta("error", res.mensaje);
+        } else if (res.requiereConfirmacion) {
+          mostrarAlerta("exito", res.mensaje);
+          form.reset();
         } else {
           window.location.href = "/panel";
-        
-      }
+        }
       } else if (modo === "recuperar") {
         const res = await recuperarClave(correo);
         if (!res.ok) {
